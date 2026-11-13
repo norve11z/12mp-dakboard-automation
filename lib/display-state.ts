@@ -394,7 +394,7 @@ if (selectedKickoff && sameDayShifts.length > 0) {
    * A 30-minute grouping window handles multiple employees
    * having slightly different call times.
    */
-  const CREW_CALL_GROUP_WINDOW_MS = 30 * 60 * 1000;
+  const CREW_CALL_GROUP_WINDOW_MS = 2 * 60 * 60 * 1000;
 
   if (closestShiftTime !== null) {
     shifts = sameDayShifts.filter((s) => {
