@@ -40,6 +40,7 @@ export interface DisplayState {
   gameDate?: string;
   kickoff?: string | null;
   opponent?: string | null;
+  opponent_abbr?: string | null;
   logoUrl?: string | null;
   title?: string;
   dateLabel?: string;
@@ -103,7 +104,7 @@ async function fetchEngineeringGroups(
   // Get all games for this date to match engineers to games by kickoff proximity
   const gamesResult = await db().execute({
     sql: `
-      SELECT sport, opponent, logo_url, kickoff
+      SELECT sport, opponent, opponent_abbr, logo_url, kickoff
       FROM game_info
       WHERE game_date = ?
       ORDER BY sport, kickoff
@@ -575,6 +576,7 @@ if (panel === 2) {
     gameDate: game_date,
     kickoff: gameTime,
     opponent: (info?.opponent as string) ?? null,
+    opponent_abbr: (info?.opponent_abbr as string) ?? null,
     logoUrl: (info?.logo_url as string) ?? null,
     title: titleFor(sport, display_type),
     dateLabel: formatDateLabel(game_date),
@@ -583,5 +585,6 @@ if (panel === 2) {
     engineeringGroups,
     primaryEngineeringSport,
     pcr,
+    
   };
 }

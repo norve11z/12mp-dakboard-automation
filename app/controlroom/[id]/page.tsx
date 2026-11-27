@@ -17,7 +17,9 @@ const VIDEOS = [
 ];
 
 function isTexas(opponent: string | null | undefined, abbr?: string | null): boolean {
-  return (abbr ?? "").toUpperCase() === "TEX";
+  if ((abbr ?? "").toUpperCase() === "TEX") return true;
+  const o = (opponent ?? "").trim().toLowerCase();
+  return o.startsWith("texas longhorns") || o === "texas";
 }
 
 export const dynamic = "force-dynamic";
@@ -401,7 +403,7 @@ const showFullMatchup =
                             src={state.logoUrl}
                             alt={state.opponent ?? "Opponent"}
                             className="max-w-full max-h-full object-contain"
-                            style={isTexas(state.opponent) ? { transform: "rotate(180deg)" } : undefined}
+                            style={isTexas(state.opponent, state.opponent_abbr) ? { transform: "rotate(180deg)" } : undefined}
                           />
                         </div>
                       ) : (
