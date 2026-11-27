@@ -16,6 +16,10 @@ const VIDEOS = [
   "/videos/am-hype-3.mp4",
 ];
 
+function isTexas(opponent: string | null | undefined, abbr?: string | null): boolean {
+  return (abbr ?? "").toUpperCase() === "TEX";
+}
+
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
@@ -397,6 +401,7 @@ const showFullMatchup =
                             src={state.logoUrl}
                             alt={state.opponent ?? "Opponent"}
                             className="max-w-full max-h-full object-contain"
+                            style={isTexas(state.opponent) ? { transform: "rotate(180deg)" } : undefined}
                           />
                         </div>
                       ) : (
@@ -870,6 +875,7 @@ function Placeholder({ upcoming }: { panel: number; upcoming: UpcomingGame[] }) 
                             src={g.logo_url}
                             alt=""
                             className="max-w-full max-h-14 object-contain bg-white rounded border-2 border-white p-0.5"
+                            style={isTexas(g.opponent, g.opponent_abbr) ? { transform: "rotate(180deg)" } : undefined}
                           />
                         ) : (
                           <div className="w-14 h-14 bg-white/10 rounded border-2 border-white" />
@@ -926,6 +932,7 @@ function EngineeringSection({
           src={group.logoUrl}
           alt=""
           className="h-6 w-6 object-contain"
+          style={isTexas(group.opponent) ? { transform: "rotate(180deg)" } : undefined}
         />
       )}
       <span className="text-sm font-bold tracking-wide uppercase text-[#c9cbcd]">
